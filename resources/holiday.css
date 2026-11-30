@@ -1,0 +1,1190 @@
+@font-face {
+    font-family: 'Pixelify Sans';
+    src: url(./font/PixelifySans-Regular.ttf);
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Pixelify Sans';
+    src: url(./font/PixelifySans-Medium.ttf);
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'NB Architekt';
+    src: url(./font/NB-Architekt-Neue-Medium.ttf) format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+}
+
+a:visited {
+    color: white;
+}
+
+a img {
+    width: 16px;
+    margin-right: 4px;
+}
+
+h5 { 
+    font-size: 1rem;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #584f80;
+    font-family: 'Pixelify Sans';
+    font-size: 18px;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+button span {
+    font-family: 'NB Architekt', 'Helvetica', sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+}
+
+.emphasis {
+    font-weight: 800;
+    color: #FFBE57;
+}
+
+.g-house {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 896px;
+    height: 624px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    pointer-events: none;
+    perspective: 500px;
+}
+
+.gh0 {
+    background-image: url(./game/images/house0.png);
+}
+
+.gh1 {
+    background-image: url(./game/images/house1.png);
+    display: none;
+}
+
+.gh2 {
+    background-image: url(./game/images/house2.png);
+    display: none;
+}
+
+.g-door {
+    width: 128px;
+    height: 208px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    pointer-events: none;
+    z-index: 2;
+    transform-origin: 100% 50%;
+    margin-left: -64px;
+}
+
+.gd0 {
+    background-image: url(./game/images/door0.png);
+}
+
+.gd1 {
+    background-image: url(./game/images/door1.png);
+}
+
+.gd2 {
+    background-image: url(./game/images/door2.png);
+}
+
+.dead {
+    pointer-events: none;
+}
+
+.infinity {
+    font-size: 2.5rem;
+}
+
+.li-infinity {
+    align-items: center;
+}
+
+h5 span {
+    font-family: 'NB Architekt', 'Helvetica', sans-serif;
+    font-weight: 400;
+}
+
+footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: -1vh;
+    color: #FFBE57;
+}
+
+.grandma-game {
+    position: relative;
+    width: 92vw;
+    height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5vh;
+    margin-bottom: 10vh;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    font-family: 'Pixelify Sans';
+    font-size: 16px;
+    overflow: hidden;
+}
+
+.grandma-game-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    margin-top: 50px;
+}
+
+.modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: white;
+    padding: 40px;
+    width: 45%;
+    font-size: var(--text-size-4);
+    line-height: 160%;
+    border-radius: 8px;
+    box-shadow: 0px 26px 80px rgba(0, 0, 0, 0.1), 0px 13.1625px 34.875px rgba(0, 0, 0, 0.0675), 0px 5.2px 13px rgba(0, 0, 0, 0.05), 0px 1.1375px 4.625px rgba(0, 0, 0, 0.0325);
+}
+
+.bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;    
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 0% 50%;
+}
+
+.g-bg-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 10;
+    background-color: #C7C9DE;
+}
+
+.g-bg-b {
+    background-image: url(./game/images/g-b.png);
+}
+
+.g-bg-m {
+    background-image: url(./game/images/g-m.png);
+}
+
+.g-bg-f {
+    background-image: url(./game/images/g-f.png);
+}
+
+.g-bg-s {
+    background-image: url(./game/images/g-s.png);
+}
+
+.go-bg-container {
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 10;
+    background-color: #476899;
+    color: #374D62;
+}
+
+.go-bg-b {
+    background-image: url(./game/images/go-b.png);
+}
+
+.go-bg-m {
+    background-image: url(./game/images/go-m.png);
+}
+
+.go-bg-f {
+    background-image: url(./game/images/go-f.png);
+    background-position: 50%;
+}
+
+.go-bg-s {
+    background-image: url(./game/images/go-s.png);
+}
+
+.grandma-game button {
+    background-color: #FFBE57;
+    color: black;
+    padding: 8px 12px;
+    font-family: 'Pixelify Sans';
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 400;
+    position: relative;
+    box-shadow: 2px 3px 0px 0px #fff;
+}
+
+.modal button:first-of-type {
+    margin-top: 16px;
+}
+
+#btn-close-highscores {
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin: 8px;
+}
+
+.button-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: center;
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+.btn-hundo {
+    display: none;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    color: #FFBE57;
+    margin-top: -2vh;
+}
+
+.game-info span {
+    color: white;
+}
+
+.middle-container {
+    display: flex;
+    justify-content: center;
+}
+
+.grandma-game .modal {
+    box-shadow: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #374D62;
+    text-align: center;
+    line-height: 120%;
+}
+
+.grandma-game .modal a {
+    color: #1F223A;
+    font-weight: 800;
+    justify-content: center;
+    margin-bottom: -3vh;
+}
+
+.grandma-game .modal h2 {
+    color: #FFBE57;
+    font-weight: 500;
+    margin: 16px;
+    font-size: 40px;
+}
+
+.grandma-game .modal h5 {
+    color: #FFBE57;
+    font-weight: 500;
+    font-size: 2rem;
+    margin: 8px;
+}
+
+.grandma-game .modal p {
+    margin: 0 0 8px 0;
+}
+
+.grandma-game .modal button {
+    border-color: black;
+    box-shadow: 2px 3px 0px 0px #000;
+}
+
+.game-countdown.modal {
+    position: relative;
+    display: none;
+    border: none;
+    box-shadow: none;
+}
+
+.game-start {
+    position: relative;
+}
+
+.game-over {
+    position: relative;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    color: #FFBE57;
+    margin-bottom: 380px;
+}
+
+.game-over h2 {
+    font-size: 6rem;
+}
+
+.leaderboard {
+    position: relative;
+    display: none;
+    width: 250px;
+}
+
+.leaderboard button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 5px 5px 0 0;
+}
+
+.highscore-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'NB Architekt', 'Helvetica', sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+}
+
+.leader-score {
+    font-size: 3rem;
+    margin-top: 2px;
+}
+
+.grandma-spacer {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    background-color: transparent;
+}
+
+.grandmal0 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/legs0.png);
+}
+
+.zgrandmal0 {
+    background-image: url(./game/images/zlegs0.png);
+}
+
+.grandmal1 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/legs1.png);
+    opacity: 0;
+}
+
+.zgrandmal1 {
+    background-image: url(./game/images/zlegs1.png);
+}
+
+.grandmal2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/legs2.png);
+    opacity: 0;
+}
+
+.zgrandmal2 {
+    background-image: url(./game/images/zlegs2.png);
+}
+
+.grandmas {
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    width: 486px;
+    height: 433px;
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: 0% 100%;
+}
+
+.grandmas0 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/grandma-splat0.png);
+}
+
+.zgrandmas0 {
+    background-image: url(./game/images/zgrandma-splat0.png);
+}
+
+.grandmas1 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/grandma-splat1.png);
+    display: 0;
+}
+
+.zgrandmas1 {
+    background-image: url(./game/images/zgrandma-splat1.png);
+}
+
+.grandma-container {
+    position: absolute;
+    left: 0;
+    top:0;
+    right:0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.grandma {
+    position: absolute;
+    bottom: 57px;
+    left: 0;
+    width: 224px;
+    height: 343px;
+    transform: scale(0.4);
+    transform-origin: 0% 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.grandma-bag {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 207px;
+    height: 224px;
+    background-image: url(./game/images/bag.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0.45, 0.35);
+    transform-origin: 0% 100%;
+}
+
+.grandma-legs {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 128px;
+    height: 105px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    transform: scale(0.4);
+    transform-origin: 0% 100%;
+}
+
+.grandmal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/bodyl.png);
+    opacity: 0;
+}
+
+.zgrandmal {
+    background-image: url(./game/images/zbodyl.png);
+}
+
+.grandmar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/bodyr.png);
+    opacity: 0;
+}
+
+.zgrandmar {
+    background-image: url(./game/images/zbodyr.png);
+}
+
+.grandmac {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/bodyc.png);
+}
+
+.zgrandmac {
+    background-image: url(./game/images/zbodyc.png);
+}
+
+.moon {
+    position: absolute;
+    left: -10px;
+    top: 50px;
+    background-repeat: no-repeat;
+    background-size: fill;
+    width: 197px;
+    height: 192px;
+    transform: scale(0.65);
+}
+
+.moon0 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/moon-light.png);
+}
+
+.moon1 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/moon-dark.png);
+    display: none;
+}
+
+.buffs {
+    color: black;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.buff {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    opacity: 0;
+}
+
+#walk-buff-duration {
+    width: 64px;
+    height: 8px;
+    background-color: #FFBE57;
+}
+
+#point-buff-duration {
+    width: 64px;
+    height: 8px;
+    background-color: #FFBE57;
+}
+
+.amber {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    z-index: 10;
+    transform: translate(-50%, 80px);
+    opacity: 0;
+}
+
+.amber-0 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/amber0.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.amber-1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/amber1.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.buff-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0% 0%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0.25);
+}
+
+.buff-double {
+    width: 170px;
+    height: 166px;
+    background-image: url(./game/images/buff-double.png);
+}
+
+.buff-fast {
+    width: 111px;
+    height: 201px;
+    background-image: url(./game/images/buff-fast.png);
+}
+
+.buff-slow {
+    width: 172px;
+    height: 182px;
+    background-image: url(./game/images/buff-slow.png);
+}
+
+.pressie {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0% 0%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0.5);
+}
+
+.p0 {
+    width: 174px;
+    height: 174px;
+    background-image: url(./game/images/p0.png);
+    display: block;
+}
+
+.p0-glow {
+    width: 174px;
+    height: 174px;
+    background-image: url(./game/images/p0glow.png);
+    display: none;
+}
+
+.p1 {
+    width: 172px;
+    height: 204px;
+    background-image: url(./game/images/p1.png);
+    display: block;
+}
+
+.p1-glow {
+    width: 172px;
+    height: 204px;
+    background-image: url(./game/images/p1glow.png);
+    display: none;
+}
+
+.p2 {
+    width: 194px;
+    height: 214px;
+    background-image: url(./game/images/p2.png);
+    display: block;
+}
+
+.p2-glow {
+    width: 194px;
+    height: 214px;
+    background-image: url(./game/images/p2glow.png);
+    display: none;
+}
+
+.p3 {
+    width: 154px;
+    height: 174px;
+    background-image: url(./game/images/p3.png);
+    display: block;
+}
+
+.p3-glow {
+    width: 154px;
+    height: 174px;
+    background-image: url(./game/images/p3glow.png);
+    display: none;
+}
+
+.p4 {
+    width: 174px;
+    height: 166px;
+    background-image: url(./game/images/p4.png);
+    display: block;
+}
+
+.p4-glow {
+    width: 174px;
+    height: 166px;
+    background-image: url(./game/images/p4glow.png);
+    display: none;
+}
+
+.p5 {
+    width: 174px;
+    height: 164px;
+    background-image: url(./game/images/p5.png);
+    display: block;
+}
+
+.p5-glow {
+    width: 174px;
+    height: 164px;
+    background-image: url(./game/images/p5glow.png);
+    display: none;
+}
+
+.p6 {
+    width: 204px;
+    height: 184px;
+    background-image: url(./game/images/p6.png);
+    display: block;
+}
+
+.p6-glow {
+    width: 204px;
+    height: 184px;
+    background-image: url(./game/images/p6glow.png);
+    display: none;
+}
+
+.p7 {
+    width: 204px;
+    height: 164px;
+    background-image: url(./game/images/p7.png);
+    display: block;
+}
+
+.p7-glow {
+    width: 204px;
+    height: 164px;
+    background-image: url(./game/images/p7glow.png);
+    display: none;
+}
+
+.p8 {
+    width: 184px;
+    height: 164px;
+    background-image: url(./game/images/p8.png);
+    display: block;
+}
+
+.p8-glow {
+    width: 184px;
+    height: 164px;
+    background-image: url(./game/images/p8glow.png);
+    display: none;
+}
+
+.p9 {
+    width: 174px;
+    height: 164px;
+    background-image: url(./game/images/p9.png);
+    display: block;
+}
+
+.p9-glow {
+    width: 174px;
+    height: 164px;
+    background-image: url(./game/images/p9glow.png);
+    display: none;
+}
+
+.p10 {
+    width: 209px;
+    height: 194px;
+    background-image: url(./game/images/p10.png);
+    display: block;
+}
+
+.p10-glow {
+    width: 209px;
+    height: 194px;
+    background-image: url(./game/images/p10glow.png);
+    display: none;
+}
+
+.p11 {
+    width: 204px;
+    height: 194px;
+    background-image: url(./game/images/p11.png);
+    display: block;
+}
+
+.p11-glow {
+    width: 204px;
+    height: 194px;
+    background-image: url(./game/images/p11glow.png);
+    display: none;
+}
+
+.sleigh {
+    position: absolute;
+    width: 416px;
+    height: 108px;
+    top: 0;
+    left: 0;
+}
+
+.santa0 {
+    background-image: url(./game/images/santa0.png);
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.santa1 {
+    background-image: url(./game/images/santa1.png);
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center top;
+    background-repeat: no-repeat;
+    display: none;
+}
+
+.grave-container {
+    position: absolute;
+    bottom: 0;
+    font-size: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: scale(0.75);
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    font-weight: 800;
+}
+
+.grave-cross {
+    bottom: 80px;
+    left: 17%;
+    width: 198px;
+    height: 178px;
+    background-image: url(./game/images/grave-cross.png);
+}
+
+.grave-rip {
+    bottom: -5px;
+    left: 25%;
+    width: 196px;
+    height: 146px;
+    background-image: url(./game/images/grave-rip.png);
+}
+
+.grave-far {
+    left: 100%;
+}
+
+.score-big {
+    font-size: 6rem !important;
+    margin-top: -10px
+}
+
+.score-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score {
+    font-size: 4rem;
+    color: #1F223A;
+}
+
+.score-grandma {
+    left: -4%;
+    width: 297px;
+    height: 275px;
+    background-image: url(./game/images/grave-runovers.png);
+}
+
+.score-grandma h5 {
+    max-width: 50%;
+    margin: 0;
+}
+
+.score-grandma .score-container {
+    padding-bottom: 20px;
+}
+
+.score-you {
+    bottom: 5px;
+    left: 31%;
+    width: 463px;
+    height: 454px;
+    background-image: url(./game/images/grave-score.png);
+    flex-direction: row;
+    align-items: flex-start;
+    font-size: 1.4em;
+}
+
+.score-you .score-container {
+    padding-top: 290px;
+    width: 25%;
+}
+
+.score-you h5 {
+    width: 100%;
+    margin: 0;
+}
+
+.score-leads {
+    bottom: -45px;
+    left: 64%;
+    width: 368px;
+    height: 408px;
+    background-image: url(./game/images/grave-highscores.png);
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.score-leads .score-container {
+    padding-top: 150px;
+}
+
+.reindeer-r {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 395px;
+    height: 446px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0.35);
+    transform-origin: 0% 0%;
+}
+
+.reindeer-r0 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/deer-run0.png);
+    display: block;
+}
+
+.reindeer-r1 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/deer-run1.png);
+    display: none;
+}
+
+.reindeer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 359px;
+    height: 405px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0.35);
+    transform-origin: 0% 0%;
+}
+
+.reindeer0 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/deer0.png);
+    display: block;
+}
+
+.reindeer1 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/deer1.png);
+    display: none;
+}
+
+.reindeer2 {
+    width: 100%;
+    height: 100%;
+    background-image: url(./game/images/deer2.png);
+    display: none;
+}
+
+#photo-container, .ff-santa-container {
+    position: relative;
+    width: 52px;
+}
+
+.ff-santa-container img:nth-child(2) {
+    max-width: unset;
+}
+
+#myspace-hat {
+    position: absolute;
+    top: -20px;
+    left: -20%;
+}
+
+img.ff-santa-hat {
+    position: absolute;
+    border: none;
+    border-radius: 0%;
+    margin: 0;
+    width: 40px !important;
+    top: -10px;
+    left: -5px;
+}
+
+.funfive-wrapper .flex-wrapper {
+    position: relative;
+}
+
+.toggle-items {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.toggle-item {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+ }
+
+ .toggle-item span {
+    margin-top: -8px;
+    font-weight: 400;
+ }
+
+.toggle-img {
+    width: auto !important;
+    height: 32px !important;
+}
+
+.toggle-img-big {
+    height: 52px !important;
+    margin-top: -12px;
+    margin-bottom: -10px;
+}
+
+.zombie-container {
+    position: absolute;
+    left: -30;
+    bottom: 30px;
+    width: 275px;
+    height: 343px;
+    transform: scale(0.2);
+    transform-origin: center bottom;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.zombie-hand {
+    position: absolute;
+    left: 20px;
+    bottom: -280px;
+    background-image: url(./game/images/zhand.png);
+    width: 192px;
+    height: 279px;
+}
+
+.zombie-mound {
+    position: absolute;
+    left: 45px;
+    bottom: -65px;
+    background-image: url(./game/images/zground.png);
+    width: 208px;
+    height: 65px;
+}
+
+.mobile {
+    display: none;
+    flex-direction: column;
+    width: 65vw;
+    position: absolute;
+    top: 5vh;
+    align-items: center;
+    color: #374D62;
+    text-align: center;
+    font-size: 1.2rem;
+    gap: 0;
+    padding: 24px;
+}
+
+.mobile h2 {
+    color: #FFBE57;
+    margin: 0;
+}
+
+.mobile h5 {
+    font-weight: 500;
+    margin: 0;
+    margin-top: 3vh;
+    font-size: 1.2rem;
+}
+
+@media screen and (max-width: 550px) {
+    .game-info {
+        display: none;
+    }
+
+    .game-start {
+        display: none;
+    }
+
+    footer {
+        display: none;
+    }
+
+    .mobile {
+        display: flex;
+    }
+}

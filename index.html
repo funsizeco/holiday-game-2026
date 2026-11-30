@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Grandma's Reindeer Run</title>
+    <meta name="description" content="">
+    <html lang="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="resources/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="resources/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="resources/favicon/favicon-16x16.png">
+    <link rel="manifest" href="resources/favicon/site.webmanifest">
+    <link rel="stylesheet" href="resources/holiday.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script type="module" src="resources/holiday.js"></script>
+</head>
+
+<body>
+    <div class="grandma-game">
+        <div class="grandma-game-bg">
+            <div class="g-bg-container">
+                <div class="moon moon0"></div>
+                <div class="bg g-bg-b"></div>
+                <div class="sleigh">
+                    <div class="santa0"></div>
+                    <div class="santa1"></div>
+                </div>
+                <div class="bg g-bg-m"></div>
+                <div class="bg g-bg-f"></div>
+                <div class="bg g-bg-s"></div>
+            </div>
+            <div class="go-bg-container">
+                <div class="moon moon1"></div>
+                <div class="bg go-bg-b"></div>
+                <div class="bg go-bg-m"></div>
+                <div class="bg go-bg-f"></div>
+                <div class="bg go-bg-s"></div>
+                <div class="graves">
+                    <div class="grave-container grave-cross"></div>
+                    <div class="grave-container score-you">
+                        <div class="score-container">
+                            <h5>Score</h5>
+                            <div id="score-grave" class="score score-big">0</div>
+                        </div>
+                        <div class="score-container">
+                            <h5>High Score</h5>
+                            <div id="high-grave" class="score">0</div>
+                        </div>
+                    </div>
+                    <div class="grave-container score-grandma">
+                        <div class="score-container">
+                            <h5>Grandmas Run Over</h5>
+                            <div id="gro-grave" class="score score-big">0</div>
+                        </div>
+                    </div>
+                    <div class="grave-container grave-rip"></div>
+                    <div class="grave-container grave-rip grave-far"></div>
+                    <div class="grave-container score-leads"></div>
+                </div>
+                <div class="zombie-container">
+                    <div class="zombie-hand"></div>
+                    <div class="zombie-mound"></div>
+                </div> 
+            </div>
+            <div class="buffs">
+                <div class="buff" id="walk-buff"><span id="walk-buff-type">Speed Up!</span>
+                    <div id="walk-buff-duration"></div>
+                </div>
+                <div class="buff" id="point-buff"><span>Double Points!</span>
+                    <div id="point-buff-duration"></div>
+                </div>
+            </div>
+        </div>
+        <div class="game-info">
+            <h5>Score: <span id="score-ui">0</span></h5>
+            <h5>High Score: <span id="high-ui">0</span></h5>
+            <h5>Grandmas Run Over: <span id="gro-ui">0</span></h5>
+        </div>
+        <div class="middle-container">
+            <div class="game-countdown dead modal">
+                <h2 id="countdown">3</h2>
+            </div>
+            <div class="game-start modal">
+                <h2>Grandma's Reindeer Run</h2>
+                <p>Uh oh, Santa got into the egg nog again.<br>He's tossing presents out of his sleigh all over the place.</p>
+                <p>Use the <span class="emphasis">arrow keys</span> to move left and right and the <span class="emphasis">space bar</span> to jump.<br>Help grandma collect the falling gifts, but watch out!<br><a href="https://www.youtube.com/watch?v=MgIwLeASnkw" target="_blank">Don't let grandma get run over by a reindeer</a>.</p>
+                <div class="button-row">
+                    <button id="btn-play" title="Start the game from zero, but you're still a hero!">Start Game</button>
+                    <button id="btn-play-hundo"
+                        title="Start the game from the Fibonacci number nearest your score without going over."
+                        class="btn-hundo">Start Game From <span id="btn-play-hundo-val"></span></button>
+                </div>
+                <h5>Special Items</h5>
+                <div id="toggle-items-play" class="toggle-items">
+                    <div class="toggle-item">
+                        <img src="resources/game/images/buff-double.png" class="toggle-img"> Werther's <span>Double Points</span>
+                    </div>
+                    <div class="toggle-item">
+                        <img src="resources/game/images/buff-fast.png" class="toggle-img"> Med Meds <span>Walk Faster</span>
+                    </div>
+                    <div class="toggle-item">
+                        <img src="resources/game/images/buff-slow.png" class="toggle-img"> Egg Nog <span>Uh Oh!</span>
+                    </div>
+                    <div class="toggle-item">
+                        <img src="resources/game/images/p0glow.png" class="toggle-img toggle-img-big"> Glowing Gift <span>Extra Points</span>
+                    </div>
+                </div>
+            </div>
+            <div class="game-over">
+                <h2 id="rip-message"></h2>
+                <div class="button-row">
+                    <button id="btn-replay" title="Start the game from zero, but you're still a hero!">Try
+                        again</button>
+                    <button id="btn-replay-hundo"
+                        title="Start the game from the Fibonacci number nearest your score without going over."
+                        class="btn-hundo">Try from <span id="btn-replay-hundo-val"></span></button>
+                </div>
+            </div>
+        </div>
+        <div class="grandma-spacer"></div>
+        <div class="grandma-container">
+            <div class="grandma-legs">
+                <div class="grandmal0"></div>
+                <div class="grandmal1"></div>
+                <div class="grandmal2"></div>
+            </div>
+            <div class="grandma">
+                <div class="grandmal"></div>
+                <div class="grandmar"></div>
+                <div class="grandmac"></div>
+            </div>
+            <div class="grandmas">
+                <div class="grandmas0"></div>
+                <div class="grandmas1"></div>
+            </div>
+            <div class="grandma-bag"></div>
+        </div>
+        <div class="amber dead">
+            <div class="amber-0"></div>
+            <div class="amber-1"></div>
+        </div>
+    </div>
+    <footer>
+        <h5>Happy Holidays!</h5><a href="https://funsize.co" target="_blank"><img src="resources/game/holidayheart.gif">Funsize</a>
+        <a class="pp" href="https://funsize.co/privacy.html" target="_blank">Privacy Policy</a>
+    </footer>
+    <div class="mobile modal">
+        <h2>Grandma's<br>Reindeer Run</h2>
+        <h5>Oops! 😭</h5>
+        <p>A reindeer ran over the devs before they could make the game mobil-friendly.</p>
+    </div>
+</body>
+
+</html>
