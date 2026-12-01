@@ -323,7 +323,8 @@ footer {
 }
 
 .buffs {
-    color: var(--k2-black);
+    color: var(--k2-white);
+    text-shadow: 0.0625em 0.0625em 0 var(--k2-black);
     position: absolute;
     top: 16px;
     left: 16px;
@@ -725,19 +726,6 @@ footer {
     height: 100%;
     background-size: contain;
     background-repeat: no-repeat;
-    transform-origin: 50% 15%;
-    animation: elf-fall-sway 0.7s ease-in-out infinite alternate;
-}
-
-/* falling elves sway gently instead of flipping */
-@keyframes elf-fall-sway {
-    from {
-        transform: rotate(-7deg);
-    }
-
-    to {
-        transform: rotate(7deg);
-    }
 }
 
 .elf-sky0 .reindeer-frame { background-image: url(./game/images/deer0.png); }
