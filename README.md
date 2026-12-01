@@ -17,6 +17,7 @@ It's the 2026 Funsize holiday game! Help Krampus make his way through the forest
 | Bat | Double points |
 | Cross | Walk faster |
 | Bible | Walk slower |
+| Holy Cross | Reverses the arrow keys |
 | Pentagram | Untouchable: Santa's elves can't catch Krampus while the red glow and timer last |
 
 ### Secrets

@@ -376,11 +376,15 @@ const handleShouldDropSpecialItem = () => {
         const item = document.createElement('div');
         item.classList.add('buff-item');
         if (Math.random() < speedBuffProbability) {
-            if (Math.random() < 0.5) {
+            const walkBuffRoll = Math.random();
+            if (walkBuffRoll < 1 / 3) {
                 item.classList.add('buff-fast');
             }
-            else {
+            else if (walkBuffRoll < 2 / 3) {
                 item.classList.add('buff-slow');
+            }
+            else {
+                item.classList.add('buff-reverse');
             }
             dropItem(item);
         }
@@ -547,7 +551,18 @@ const goAheadAndJump = () => {
     });
 }
 
-var noggedUp = false;
+var noggedUp = false; // arrow keys reversed (wooden cross)
+
+// Time to walk to each edge at the current speed (keeps reversed walking at normal speed)
+const walkDurationLeft = () => currentWalkSpeed * ((gBB.left + grandmaWidth - boardLeft) / (boardWidth));
+const walkDurationRight = () => currentWalkSpeed * (1 - ((gBB.left - boardLeft) / (boardWidth)));
+var walkBuffActive = false;
+
+// Re-aim a walk that's already in progress so a new speed/direction applies right away
+const refreshWalk = () => {
+    if (rightPressed) { shouldGoRight = true; }
+    else if (leftPressed) { shouldGoLeft = true; }
+};
 const grandmaTick = () => {
     if (grandma) { gBB = grandmaBag.getBoundingClientRect(); }
     if (shouldStop) {
@@ -566,7 +581,7 @@ const grandmaTick = () => {
             animBag.kill();
         }
 
-        const dur = currentWalkSpeed * ((gBB.left + grandmaWidth - boardLeft) / (boardWidth));
+        const dur = noggedUp ? walkDurationRight() : walkDurationLeft();
         if (noggedUp) {
             anim = gsap.to(grandma, { x: boardWidth - grandmaWidth, duration: dur });
             animLeg = gsap.to(grandmaLegs, { x: boardWidth - grandmaWidth, duration: dur });
@@ -585,7 +600,7 @@ const grandmaTick = () => {
             animLeg.kill();
             animBag.kill();
         }
-        const dur = currentWalkSpeed * (1 - ((gBB.left - boardLeft) / (boardWidth)));
+        const dur = noggedUp ? walkDurationLeft() : walkDurationRight();
         if (noggedUp) {
             anim = gsap.to(grandma, { x: 0, duration: dur });
             animLeg = gsap.to(grandmaLegs, { x: 0, duration: dur });
@@ -629,6 +644,7 @@ const grandmaTick = () => {
                 }
                 else if (p.htmlItem.classList.contains('buff-fast')) {
                     noggedUp = false;
+                    walkBuffActive = true;
                     currentWalkBuffDuration = 0;
                     currentWalkSpeed = walkSpeeds.fast;
                     speedup.play();
@@ -639,8 +655,11 @@ const grandmaTick = () => {
                     if (!jumping) { currentWalkSound.play(); }
                     document.querySelector('#walk-buff').style.opacity = 1;
                     document.querySelector('#walk-buff-type').innerHTML = 'Speed Up!';
+                    refreshWalk();
                 }
                 else if (p.htmlItem.classList.contains('buff-slow')) {
+                    noggedUp = false;
+                    walkBuffActive = true;
                     currentWalkBuffDuration = 0;
                     currentWalkSpeed = walkSpeeds.slow;
                     speeddown.play();
@@ -651,7 +670,24 @@ const grandmaTick = () => {
                     if (!jumping) { currentWalkSound.play(); }
                     document.querySelector('#walk-buff').style.opacity = 1;
                     document.querySelector('#walk-buff-type').innerHTML = 'Slowed Down!';
+                    refreshWalk();
+                }
+                else if (p.htmlItem.classList.contains('buff-reverse')) {
                     noggedUp = true;
+                    walkBuffActive = true;
+                    currentWalkBuffDuration = 0;
+                    currentWalkSpeed = walkSpeeds.reg;
+                    speeddown.play();
+                    walkfast.pause();
+                    walkslow.pause();
+                    if (currentWalkSound != walk) {
+                        currentWalkSound = walk;
+                        currentWalkSound.currentTime = 0;
+                        if (!jumping && walkInterval) { currentWalkSound.play(); }
+                    }
+                    document.querySelector('#walk-buff').style.opacity = 1;
+                    document.querySelector('#walk-buff-type').innerHTML = 'Keys Reversed!';
+                    refreshWalk();
                 }
                 else {
                     const sp = p.htmlItem.classList.contains('special-pressie');
@@ -683,11 +719,12 @@ const grandmaTick = () => {
                 document.querySelector('#untouchable-buff-duration').style.width = `${64 * (1 - (currentUntouchableBuffDuration / untouchableBuffDuration))}px`;
                 if (currentUntouchableBuffDuration >= untouchableBuffDuration) { clearUntouchable(); }
             }
-            if (currentWalkSound != walk) {
+            if (walkBuffActive) {
                 currentWalkBuffDuration++;
                 document.querySelector('#walk-buff-duration').style.width = `${64 * (1 - (currentWalkBuffDuration / walkBuffDuration))}px`;
                 if (currentWalkBuffDuration >= walkBuffDuration) {
                     clearBuffs();
+                    refreshWalk();
                     if (rightPressed || leftPressed) {
                         currentWalkSound.currentTime = 0;
                         if (!jumping) { currentWalkSound.play(); }
@@ -725,6 +762,7 @@ const clearUntouchable = () => {
 
 const clearBuffs = () => {
     noggedUp = false;
+    walkBuffActive = false;
     document.querySelector('#walk-buff').style.opacity = 0;
     currentWalkSpeed = walkSpeeds.reg;
     walkfast.pause();

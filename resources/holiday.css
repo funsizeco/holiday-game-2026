@@ -276,7 +276,7 @@ footer {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    gap: 2em;
+    gap: 1em;
     width: 100%;
     margin-top: 1em;
 }
@@ -555,6 +555,12 @@ footer {
     width: 153px;
     height: 216px;
     background-image: url(./game/images/buff-slow.png);
+}
+
+.buff-reverse {
+    width: 136px;
+    height: 200px;
+    background-image: url(./game/images/buff-reverse.png);
 }
 
 .buff-untouchable {
