@@ -10,11 +10,19 @@
     font-weight: 500;
 }
 
+@font-face {
+    font-family: 'Sourcery Code';
+    src: url(./font/SourceryCode-Medium.ttf) format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+}
+
 :root {
     --k2-red: #D82727;
     --k2-black: #111111;
     --k2-white: #FFFFFF;
-    /* The Figma cards use Sourcery Code. It isn't bundled yet, so Pixelify Sans is the fallback. */
+    /* Sourcery Code is the card font from Figma; Pixelify Sans is the fallback. */
     --k2-font: 'Sourcery Code', 'Pixelify Sans', sans-serif;
 }
 
