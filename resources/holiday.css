@@ -369,7 +369,7 @@ footer {
 /* Body sprites share a 303x374 canvas with the hips centred at x=147. */
 .grandma {
     position: absolute;
-    bottom: 41.6px;
+    bottom: 40px; /* overlaps the legs by ~1.5px so no seam shows at the hips */
     left: 0;
     width: 303px;
     height: 374px;
@@ -641,9 +641,10 @@ footer {
 .sleigh {
     position: absolute;
     width: 399px;
-    height: 186px;
+    height: 180px;
     top: 0;
     left: 0;
+    visibility: hidden;
 }
 
 .santa0,
@@ -724,6 +725,19 @@ footer {
     height: 100%;
     background-size: contain;
     background-repeat: no-repeat;
+    transform-origin: 50% 15%;
+    animation: elf-fall-sway 0.7s ease-in-out infinite alternate;
+}
+
+/* falling elves sway gently instead of flipping */
+@keyframes elf-fall-sway {
+    from {
+        transform: rotate(-7deg);
+    }
+
+    to {
+        transform: rotate(7deg);
+    }
 }
 
 .elf-sky0 .reindeer-frame { background-image: url(./game/images/deer0.png); }

@@ -102,13 +102,13 @@ var flipPressie = 0;
 var animatingSleigh = true;
 var sleighSpeed = 2;
 var untouchable = false;
+var sleighStarted = false; // Santa stays off the home screen until the first game starts
 const playerInfo = {s: 0, hs: 0, gro: 0};
 
 window.addEventListener('load', () => {
     sleigh = document.querySelector('.sleigh');
     sleighSpeed = 4;
     sleigh.style.width = '300px';
-    window.setTimeout(animateSleigh, 150);
     setInterval(() => {
         flipFrame = (flipFrame == 1 ? 0 : 1);
         document.querySelector('.santa0').style.display = flipFrame == 0 ? 'block' : 'none';
@@ -359,7 +359,10 @@ const handleShouldDropReindeer = () => {
 const handleShouldRunReindeer = () => {
     if (Math.random() < reindeerDropProbability) {
         const item = document.createElement('div');
-        item.classList.add('reindeer-r', `elf-run${random(0, groundElfCount)}`);
+        const elf = random(0, groundElfCount);
+        item.classList.add('reindeer-r', `elf-run${elf}`);
+        // elves 2 and 3 are drawn looking left; 0 and 1 look right
+        if (elf >= 2) { item.classList.add('faces-left'); }
         var rd = document.createElement('div');
         rd.classList.add('reindeer-r0');
         item.appendChild(rd);
@@ -417,7 +420,8 @@ const dropItem = (item, horizontal = false) => {
         const itemScale = new DOMMatrixReadOnly(window.getComputedStyle(item, null).transform).a;
         item.style.bottom = `-${itemHeight * (1 - itemScale)}px`;
         item.style.left = reverse ? `${boardWidth}px` : `${-itemWidth}px`;
-        if (reverse) {
+        // mirror the sprite so the elf's eyes face the way it's running
+        if (reverse !== item.classList.contains('faces-left')) {
             item.children[0].style.transform = 'scaleX(-1)';
             item.children[1].style.transform = 'scaleX(-1)';
         }
@@ -493,6 +497,11 @@ const handleGameRestart = (isHundo = false) => {
 };
 
 const runCountDown = () => {
+    if (!sleighStarted) {
+        sleighStarted = true;
+        sleigh.style.visibility = 'visible';
+        animateSleigh();
+    }
     var count = 3;
     document.querySelector('#countdown').innerHTML = count;
     countDownSound.play();
@@ -505,8 +514,6 @@ const runCountDown = () => {
             clearInterval(gameCountDown);
             specialItemInterval = window.setInterval(() => {
                 reindeerFrame = (reindeerFrame + 1 == 3 ? 0 : reindeerFrame + 1);
-                // falling sky elves flail by mirroring every other step
-                [...document.getElementsByClassName('reindeer-frame')].forEach(e => { e.style.transform = reindeerFrame == 0 ? 'scaleX(-1)' : 'scaleX(1)'; });
                 flipPressie = flipPressie == 0 ? 1 : 0;
                 [...document.getElementsByClassName('buff-untouchable')].forEach(e => {
                     e.children[0].style.display = flipPressie == 0 ? 'block' : 'none';
