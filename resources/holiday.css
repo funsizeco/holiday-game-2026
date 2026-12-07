@@ -599,43 +599,43 @@ footer {
 
 .p0,
 .p0-glow {
-    width: 288px;
-    height: 288px;
+    width: 45px;
+    height: 45px;
     background-image: url(./game/images/p0.png);
 }
 
 .p1,
 .p1-glow {
-    width: 288px;
-    height: 288px;
+    width: 80px;
+    height: 80px;
     background-image: url(./game/images/p1.png);
 }
 
 .p2,
 .p2-glow {
-    width: 288px;
-    height: 288px;
+    width: 52px;
+    height: 52px;
     background-image: url(./game/images/p2.png);
 }
 
 .p3,
 .p3-glow {
-    width: 288px;
-    height: 288px;
+    width: 98px;
+    height: 40px;
     background-image: url(./game/images/p3.png);
 }
 
 .p4,
 .p4-glow {
-    width: 288px;
-    height: 288px;
+    width: 92px;
+    height: 92px;
     background-image: url(./game/images/p4.png);
 }
 
 .p5,
 .p5-glow {
-    width: 288px;
-    height: 288px;
+    width: 80px;
+    height: 76px;
     background-image: url(./game/images/p5.png);
 }
 
