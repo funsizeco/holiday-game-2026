@@ -606,8 +606,8 @@ footer {
 
 .p1,
 .p1-glow {
-    width: 176px;
-    height: 232px;
+    width: 288px;
+    height: 288px;
     background-image: url(./game/images/p1.png);
 }
 
@@ -616,6 +616,27 @@ footer {
     width: 288px;
     height: 288px;
     background-image: url(./game/images/p2.png);
+}
+
+.p3,
+.p3-glow {
+    width: 288px;
+    height: 288px;
+    background-image: url(./game/images/p3.png);
+}
+
+.p4,
+.p4-glow {
+    width: 288px;
+    height: 288px;
+    background-image: url(./game/images/p4.png);
+}
+
+.p5,
+.p5-glow {
+    width: 288px;
+    height: 288px;
+    background-image: url(./game/images/p5.png);
 }
 
 .p0-glow {
@@ -630,9 +651,24 @@ footer {
     background-image: url(./game/images/p2glow.png);
 }
 
+.p3-glow {
+    background-image: url(./game/images/p3glow.png);
+}
+
+.p4-glow {
+    background-image: url(./game/images/p4glow.png);
+}
+
+.p5-glow {
+    background-image: url(./game/images/p5glow.png);
+}
+
 .p0-glow,
 .p1-glow,
-.p2-glow {
+.p2-glow,
+.p3-glow,
+.p4-glow,
+.p5-glow {
     display: none;
 }
 
