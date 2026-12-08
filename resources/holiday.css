@@ -671,12 +671,12 @@ footer {
 .sprite-morning-star { --w: 512; --h: 512; --sprite: url(./game/images/p4.png); --glow: url(./game/images/p4glow.png); }
 .sprite-naughty-list { --w: 304; --h: 320; --sprite: url(./game/images/p5.png); --glow: url(./game/images/p5glow.png); }
 
-/* Power-ups */
-.sprite-cross      { --w: 352; --h: 432; --sprite: url(./game/images/buff-double.png); }
+/* Power-ups (the cross and cowbell always flash with a red glow) */
+.sprite-cross      { --w: 352; --h: 432; --sprite: url(./game/images/buff-double0.png); --glow: url(./game/images/buff-double0glow.png); }
 .sprite-cane-green { --w: 129; --h: 184; --sprite: url(./game/images/buff-fast.png); }
 .sprite-cane-red   { --w: 129; --h: 184; --sprite: url(./game/images/buff-slow.png); }
 .sprite-ornament   { --w: 208; --h: 256; --sprite: url(./game/images/buff-reverse.png); }
-.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); }
+.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); --glow: url(./game/images/buff-untouchable1.png); }
 
 /* ---------- Santa (background only) ---------- */
 
@@ -705,6 +705,33 @@ footer {
 .santa1 {
     background-image: url(./game/images/santa1.png);
     display: none;
+}
+
+/* ---------- Score popups ----------
+   "+N" (or a power-up name) that floats up from where an item was caught.
+   The dark outline keeps it readable over the snowy background. */
+
+.score-popup {
+    position: absolute;
+    z-index: 12;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--k2-white);
+    text-shadow:
+        3px 0 0 var(--k2-black), -3px 0 0 var(--k2-black),
+        0 3px 0 var(--k2-black), 0 -3px 0 var(--k2-black),
+        3px 3px 0 var(--k2-black), -3px -3px 0 var(--k2-black),
+        3px -3px 0 var(--k2-black), -3px 3px 0 var(--k2-black);
+    pointer-events: none;
+}
+
+/* Glowing items, Double Points, and power-ups */
+.score-popup.is-bonus {
+    color: var(--k2-red);
+    font-size: 42px;
 }
 
 /* ---------- Elves ---------- */

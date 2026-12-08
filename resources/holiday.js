@@ -353,7 +353,8 @@ const resetScore = (isHundo = false) => {
 };
 
 const updateScore = (isSpecial = false, points = 1) => {
-    updateInGameScores(currentPointValue * points * (isSpecial ? 5 : 1));
+    const gained = currentPointValue * points * (isSpecial ? 5 : 1);
+    updateInGameScores(gained);
     if (playerInfo.s == 311) { handleAmber(); }
     if (elfDropProbability < maxElfDropProbability) {
         const floorVal = Math.floor(playerInfo.s / elfDropProbabilityThreshold) - 1;
@@ -361,6 +362,7 @@ const updateScore = (isSpecial = false, points = 1) => {
         elfDropProbability = Math.min(Math.max(baseElfDropProbability, baseElfDropProbability + probMod), maxElfDropProbability);
     }
     updateUIScores();
+    return gained;
 }
 
 // Which sprite plays which role. Swap names here to reassign art; each
@@ -371,6 +373,13 @@ const collectibleSprites = Object.keys(collectiblePoints);
 // Power-ups (cross, cowbell) and hazards (canes, ornament)
 const powerupSprites = { double: 'cross', untouchable: 'cowbell', fast: 'cane-green', slow: 'cane-red', reverse: 'ornament' };
 const glowingProbability = 0.25; // glowing collectibles are worth 5x
+const glowingPowerups = ['double', 'untouchable']; // cross and cowbell always flash
+
+const addGlow = (item) => {
+    const glow = document.createElement('div');
+    glow.className = 'item-glow';
+    item.appendChild(glow);
+};
 
 const makeItem = (sprite, kind, extraClasses = []) => {
     const el = document.createElement('div');
@@ -386,9 +395,7 @@ const handleShouldDropItem = () => {
         item.dataset.points = collectiblePoints[sprite];
         if (Math.random() < glowingProbability) {
             item.dataset.glowing = '';
-            const glow = document.createElement('div');
-            glow.className = 'item-glow';
-            item.appendChild(glow);
+            addGlow(item);
         }
         dropItem(item);
     }
@@ -427,6 +434,7 @@ const handleShouldDropPowerup = () => {
     }
     const item = makeItem(powerupSprites[power], 'powerup');
     item.dataset.power = power;
+    if (glowingPowerups.includes(power)) { addGlow(item); }
     dropItem(item);
 };
 
@@ -446,6 +454,20 @@ const dropItem = (item, horizontal = false) => {
     // Elves keep the original forgiving 35px hitbox fudge; small items scale it down so they can still be caught
     const fudge = item.dataset.kind == 'elf' ? 35 : Math.min(35, Math.min(itemWidth, itemHeight) * 0.25);
     items.push({ htmlItem: item, width: itemWidth, height: itemHeight, fudge: fudge, fallSpeed: (horizontal ? random(hFallSpeed.min, hFallSpeed.max) : random(fallSpeed.min, fallSpeed.max)), h: horizontal, r: reverse });
+};
+
+// Floating "+N" / power-up label where an item was caught. Rises and fades out.
+const showPopup = (itemEl, text, isBonus = false) => {
+    const r = itemEl.getBoundingClientRect();
+    const b = board.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.className = isBonus ? 'score-popup is-bonus' : 'score-popup';
+    pop.textContent = text;
+    pop.style.left = `${r.left - b.left + (r.width / 2)}px`;
+    pop.style.top = `${r.top - b.top}px`;
+    board.appendChild(pop);
+    gsap.fromTo(pop, { xPercent: -50, yPercent: -100, y: 0, opacity: 1, scale: 0.7 }, { y: -50, scale: 1, duration: 0.25, ease: 'back.out(2)' });
+    gsap.to(pop, { opacity: 0, duration: 0.45, delay: 0.5, ease: 'power1.in', onComplete: () => pop.remove() });
 };
 
 const removeItem = (p) => {
@@ -649,12 +671,14 @@ const tick = () => {
                     currentUntouchableBuffDuration = 0;
                     document.querySelector('.krampus').classList.add('untouchable');
                     document.querySelector('#untouchable-buff').style.opacity = 1;
+                    showPopup(p.htmlItem, 'Untouchable!', true);
                 }
                 else if (power == 'double') {
                     doublepoints.play();
                     currentPointValue = 2;
                     currentPointBuffDuration = 0;
                     document.querySelector('#point-buff').style.opacity = 1;
+                    showPopup(p.htmlItem, 'Double Points!', true);
                 }
                 else if (power == 'fast') {
                     noggedUp = false;
@@ -669,6 +693,7 @@ const tick = () => {
                     if (!jumping) { currentWalkSound.play(); }
                     document.querySelector('#walk-buff').style.opacity = 1;
                     document.querySelector('#walk-buff-type').innerHTML = 'Speed Up!';
+                    showPopup(p.htmlItem, 'Speed Up!');
                     refreshWalk();
                 }
                 else if (power == 'slow') {
@@ -684,6 +709,7 @@ const tick = () => {
                     if (!jumping) { currentWalkSound.play(); }
                     document.querySelector('#walk-buff').style.opacity = 1;
                     document.querySelector('#walk-buff-type').innerHTML = 'Slowed Down!';
+                    showPopup(p.htmlItem, 'Slowed Down!');
                     refreshWalk();
                 }
                 else if (power == 'reverse') {
@@ -701,11 +727,14 @@ const tick = () => {
                     }
                     document.querySelector('#walk-buff').style.opacity = 1;
                     document.querySelector('#walk-buff-type').innerHTML = 'Keys Reversed!';
+                    showPopup(p.htmlItem, 'Keys Reversed!');
                     refreshWalk();
                 }
                 else {
                     const sp = 'glowing' in p.htmlItem.dataset;
-                    updateScore(sp, parseInt(p.htmlItem.dataset.points));
+                    const gained = updateScore(sp, parseInt(p.htmlItem.dataset.points));
+                    // red and bigger when glowing (5x) or Double Points made it worth more
+                    showPopup(p.htmlItem, `+${gained}`, sp || currentPointValue > 1);
                     if (sp) {
                         collectSpecial.currentTime = 0;
                         collectSpecial.play();
