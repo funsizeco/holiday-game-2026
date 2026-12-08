@@ -1,24 +1,33 @@
 # Krampus II: Hellbound
 
-It's the 2026 Funsize holiday game! Help Krampus make his way through the forest by collecting branches, chains, and cowbells, and watch out for goodie two-shoes Santa and his pesky elves.
+It's the 2026 Funsize holiday game! Help Krampus make his way through the forest by collecting coal, sticks, skulls, and other naughty loot, and watch out for goodie two-shoes Santa and his pesky elves.
 
 ## How to play
 
 - **Arrow keys** move Krampus left and right.
 - **Space bar** (or the up arrow) jumps.
-- Collect falling **branches, cowbells, and spiky balls** for points. Glowing ones are worth 5x.
+- Catch falling rewards for points. Glowing ones are worth 5x.
 - **Sky elves** fall from above and **ground elves** run in from the sides. If one catches Krampus, it's game over.
 - Santa only flies across the background. He can't catch you.
+- Press **Key** (top right) during a game to see what everything does. The game pauses while it's open; **Esc** or **Close** goes back.
 
-### Power-ups
+### Rewards
 
-| Item | Effect |
+| Item | Points |
 | --- | --- |
-| Bat | Double points |
-| Cross | Walk faster |
-| Bible | Walk slower |
-| Holy Cross | Reverses the arrow keys |
-| Pentagram | Untouchable: Santa's elves can't catch Krampus while the red glow and timer last |
+| Coal, Stick, Skull, Bat | +1 |
+| Morning Star | +5 |
+| Naughty List | +10 |
+
+### Power-ups and hazards
+
+| Item | Effect | Lasts |
+| --- | --- | --- |
+| Cross | Double points | 10s |
+| Cowbell | Untouchable: elves can't catch Krampus while the red glow and timer last | 8s |
+| Red Cane | Walk slower | 10s |
+| Green Cane | Walk faster | 10s |
+| Ornament | Reverses the arrow keys | 10s |
 
 ### Secrets
 
@@ -38,9 +47,9 @@ Open `krampus-ii-hellbound.code-workspace` in VS Code to work on it.
 
 ## Project layout
 
-- `index.html`: markup for the game board and the intro, how-to-play, and game-over cards
-- `resources/holiday.css`: styles
-- `resources/holiday.js`: game loop, spawning, power-ups, and scoring
+- `index.html`: markup for the game board and the intro, Key, and game-over cards
+- `resources/holiday.css`: styles. Each falling item has a `.sprite-*` class with its export size and image; `--item-scale` on `.game` sets how big every item draws
+- `resources/holiday.js`: game loop, spawning, power-ups, and scoring. Which sprite does what, and how many points it's worth, is set near `makeItem`
 - `resources/game/images`: sprites exported from the Figma file "FNSZ App ⎸ Holiday Takeover" (✅ Final Assets)
 - `resources/game/sounds`: sound effects
 

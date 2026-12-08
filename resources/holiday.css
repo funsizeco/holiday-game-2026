@@ -22,6 +22,7 @@
     --k2-red: #D82727;
     --k2-black: #111111;
     --k2-white: #FFFFFF;
+    --k2-panel: #1D1E20; /* Key card panels */
     /* Sourcery Code is the card font from Figma; Pixelify Sans is the fallback. */
     --k2-font: 'Sourcery Code', 'Pixelify Sans', sans-serif;
 }
@@ -90,7 +91,7 @@ footer {
     color: var(--k2-red);
 }
 
-.grandma-game {
+.game {
     position: relative;
     width: 92vw;
     height: 92vh;
@@ -108,12 +109,12 @@ footer {
     overflow: hidden;
 }
 
-.grandma-game img,
-.grandma-game div {
+.game img,
+.game div {
     image-rendering: pixelated;
 }
 
-.grandma-game-bg {
+.game-bg {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -133,7 +134,7 @@ footer {
     background-position: 50% 100%;
 }
 
-.g-bg-container {
+.bg-container {
     width: 100%;
     height: 100%;
     display: block;
@@ -141,7 +142,7 @@ footer {
     background-color: #A4B0B6;
 }
 
-.g-bg-b {
+.bg-forest {
     background-image: url(./game/images/background.png);
 }
 
@@ -200,18 +201,13 @@ footer {
     line-height: 1.6;
 }
 
-.card p.how-to-text {
-    font-size: 1.5em;
-    line-height: 1.4;
-}
-
 .game-countdown.modal {
     display: none;
     width: auto;
     padding: 0;
 }
 
-.grandma-game .game-countdown h2 {
+.game .game-countdown h2 {
     margin: 0;
     font-size: 6em;
     color: var(--k2-red);
@@ -220,10 +216,6 @@ footer {
 
 .game-start {
     position: relative;
-}
-
-.game-how-to {
-    display: none;
 }
 
 .game-over {
@@ -239,7 +231,7 @@ footer {
     align-items: center;
 }
 
-.grandma-game button {
+.game button {
     box-sizing: border-box;
     min-width: 8.25em;
     height: 2.5em;
@@ -253,7 +245,7 @@ footer {
     position: relative;
 }
 
-.grandma-game button:active {
+.game button:active {
     transform: translate(0.15em, 0.2em);
     box-shadow: none;
 }
@@ -272,34 +264,138 @@ footer {
     display: none;
 }
 
-.toggle-items {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 1em;
-    width: 100%;
-    margin-top: 1em;
+/* Controls panel on the intro card (the Key no longer lists them) */
+.card p.intro-controls {
+    background-color: var(--k2-panel);
+    padding: 1em 1.5em;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1em;
+    line-height: 1.6;
 }
 
-.toggle-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2em;
-    flex: 1;
-    font-size: 1em;
+/* ---------- Key card ----------
+   Sized from the Figma frame (1052 x 800 at 16px = 1em). The font size shrinks
+   on short or narrow windows so the whole card always fits on the board. */
+
+.game-key {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    font-size: min(16px, 1.75vh, 1.25vw);
+    width: 65.75em;
+    max-width: none;
+    padding: 3em 3.25em 3.25em;
+    gap: 2.25em;
+    justify-content: flex-start;
+}
+
+.key-title img {
+    height: 1.875em;
+    width: auto;
+}
+
+.key-panels {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5em 1.875em;
+    width: 100%;
+}
+
+.key-rewards {
+    grid-column: 1 / -1;
+}
+
+.key-panel {
+    background-color: var(--k2-panel);
+    padding: 1.25em 0.75em 1.125em;
+}
+
+.key-panel-title {
+    margin: 0;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.125em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     line-height: 1.2;
 }
 
-.toggle-item span {
-    color: var(--k2-red);
+.key-list {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.toggle-img {
-    width: 3.75em;
-    height: 3.75em;
-    object-fit: contain;
-    margin-bottom: 0.75em;
+.key-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Every icon sits in the same 6.25em-tall box so the labels line up */
+.key-icon {
+    box-sizing: content-box;
+    height: var(--icon-h, 3em);
+    width: auto;
+    padding: calc((6.25em - var(--icon-h, 3em)) / 2) 0;
+    filter: drop-shadow(0 0 0.25em rgba(255, 255, 255, 0.6)) drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.5));
+}
+
+.key-icon-coal         { --icon-h: 2.5em; }
+.key-icon-stick        { --icon-h: 4.7em; }
+.key-icon-skull        { --icon-h: 2.9em; }
+.key-icon-bat          { --icon-h: 2.4em; }
+.key-icon-morning-star { --icon-h: 5.5em; }
+.key-icon-naughty-list { --icon-h: 5.2em; }
+.key-icon-cross        { --icon-h: 3.6em; }
+.key-icon-cowbell      { --icon-h: 4.5em; }
+.key-icon-cane         { --icon-h: 3em; }
+.key-icon-ornament     { --icon-h: 3.7em; }
+.key-icon-elf          { --icon-h: 4.5em; }
+
+.key-name {
+    margin-top: 0.5em;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 0.9375em;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.key-effect {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.875em;
+    line-height: 1.4;
+}
+
+/* Intro shows Play Game + Back; in-game shows Close */
+.key-buttons-in-game,
+.game-key.is-in-game .key-buttons-menu {
+    display: none;
+}
+
+.game-key.is-in-game .key-buttons-in-game {
+    display: flex;
+}
+
+/* In-game Key button, top right of the board */
+.game .btn-key-hud {
+    position: absolute;
+    top: calc(50px + 1em);
+    right: 1em;
+    z-index: 15;
+    min-width: 0;
+    font-size: 0.95em;
+    display: none;
+}
+
+.game.is-playing .btn-key-hud {
+    display: block;
 }
 
 /* ---------- HUD ---------- */
@@ -351,14 +447,14 @@ footer {
 
 /* ---------- Krampus ---------- */
 
-.grandma-spacer {
+.ground-spacer {
     position: relative;
     width: 100%;
     height: 60px;
     background-color: transparent;
 }
 
-.grandma-container {
+.krampus {
     position: absolute;
     left: 0;
     top: 0;
@@ -368,7 +464,7 @@ footer {
 }
 
 /* Body sprites share a 303x374 canvas with the hips centred at x=147. */
-.grandma {
+.krampus-body {
     position: absolute;
     bottom: 40px; /* overlaps the legs by ~1.5px so no seam shows at the hips */
     left: 0;
@@ -378,9 +474,9 @@ footer {
     transform-origin: 0% 100%;
 }
 
-.grandmal,
-.grandmar,
-.grandmac {
+.body-left,
+.body-right,
+.body-center {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -390,22 +486,22 @@ footer {
     background-repeat: no-repeat;
 }
 
-.grandmal {
+.body-left {
     background-image: url(./game/images/bodyl.png);
     opacity: 0;
 }
 
-.grandmar {
+.body-right {
     background-image: url(./game/images/bodyr.png);
     opacity: 0;
 }
 
-.grandmac {
+.body-center {
     background-image: url(./game/images/bodyc.png);
 }
 
 /* Leg sprites are 152x120, bottom aligned, centred under the hips (147 - 76 = 71 x 0.4). */
-.grandma-legs {
+.krampus-legs {
     position: absolute;
     bottom: 0;
     left: 28.4px;
@@ -415,9 +511,9 @@ footer {
     transform-origin: 0% 100%;
 }
 
-.grandmal0,
-.grandmal1,
-.grandmal2 {
+.legs0,
+.legs1,
+.legs2 {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -428,22 +524,22 @@ footer {
     background-position: center bottom;
 }
 
-.grandmal0 {
+.legs0 {
     background-image: url(./game/images/legs0.png);
 }
 
-.grandmal1 {
+.legs1 {
     background-image: url(./game/images/legs1.png);
     opacity: 0;
 }
 
-.grandmal2 {
+.legs2 {
     background-image: url(./game/images/legs2.png);
     opacity: 0;
 }
 
 /* Invisible hitbox: Krampus's sack and arms */
-.grandma-bag {
+.krampus-hitbox {
     position: absolute;
     bottom: 20px;
     left: 8px;
@@ -452,7 +548,7 @@ footer {
 }
 
 /* Sad Krampus (game over) */
-.grandmas {
+.krampus-caught {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -463,26 +559,26 @@ footer {
     transform-origin: 0% 100%;
 }
 
-.grandmas0,
-.grandmas1 {
+.caught0,
+.caught1 {
     width: 100%;
     height: 100%;
     background-size: contain;
     background-repeat: no-repeat;
 }
 
-.grandmas0 {
+.caught0 {
     background-image: url(./game/images/grandma-splat0.png);
 }
 
-.grandmas1 {
+.caught1 {
     background-image: url(./game/images/grandma-splat1.png);
     display: none;
 }
 
 /* Pentagram power-up: red glow while untouchable */
-.grandma-container.untouchable .grandma,
-.grandma-container.untouchable .grandma-legs {
+.krampus.untouchable .krampus-body,
+.krampus.untouchable .krampus-legs {
     animation: untouchable-glow 0.5s ease-in-out infinite alternate;
 }
 
@@ -528,150 +624,59 @@ footer {
     background-image: url(./game/images/amber1.png);
 }
 
-/* ---------- Power-ups ---------- */
+/* ---------- Falling items ----------
+   Every item sprite is pixel art exported at 16 image px per art pixel.
+   Each sprite class sets its export size (--w/--h) and image; .item scales it
+   by --item-scale so all items share one pixel grid. 0.2 matches Krampus
+   (1 art pixel = 3.2 screen px). Change --item-scale to resize every item at once. */
 
-.buff-item {
+.game {
+    --item-scale: 0.2;
+    --elf-scale: 0.3;
+    --glow-pad: 64; /* glow sprites add 4 art px (64 image px) on every side */
+}
+
+.item {
     position: absolute;
     top: 0;
     left: 0;
-    transform-origin: 0% 0%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    transform: scale(0.25);
+    width: calc(var(--w) * var(--item-scale) * 1px);
+    height: calc(var(--h) * var(--item-scale) * 1px);
+    background: var(--sprite) center / 100% 100% no-repeat;
 }
 
-.buff-double {
-    width: 336px;
-    height: 136px;
-    background-image: url(./game/images/buff-double.png);
-}
-
-.buff-fast {
-    width: 176px;
-    height: 216px;
-    background-image: url(./game/images/buff-fast.png);
-}
-
-.buff-slow {
-    width: 153px;
-    height: 216px;
-    background-image: url(./game/images/buff-slow.png);
-}
-
-.buff-reverse {
-    width: 136px;
-    height: 200px;
-    background-image: url(./game/images/buff-reverse.png);
-}
-
-.buff-untouchable {
-    width: 216px;
-    height: 216px;
-}
-
-.buff-untouchable0,
-.buff-untouchable1 {
-    width: 100%;
-    height: 100%;
-    background-size: contain;
-    background-repeat: no-repeat;
-}
-
-.buff-untouchable0 {
-    background-image: url(./game/images/buff-untouchable0.png);
-}
-
-.buff-untouchable1 {
-    background-image: url(./game/images/buff-untouchable1.png);
-    display: none;
-}
-
-/* ---------- Collectibles: branch, cowbell, spiky ball ---------- */
-
-.pressie {
+/* Glowing (5x) collectibles: the glow frame sits on top of the sprite and is
+   padded out past it, so the item itself never changes size or position. */
+.item-glow {
     position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0% 0%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    transform: scale(1);
+    inset: calc(var(--glow-pad) * var(--item-scale) * -1px);
+    background: var(--glow) center / 100% 100% no-repeat;
+    visibility: hidden;
 }
 
-.p0,
-.p0-glow {
-    width: 200px;
-    height: 200px;
-    background-image: url(./game/images/p0.png);
+.game.flash .item-glow {
+    visibility: visible;
 }
 
-.p1,
-.p1-glow {
-    width: 200px;
-    height: 200px;
-    background-image: url(./game/images/p1.png);
+/* Two-frame sprites (pentagram power-up, running elves) swap images on the flash beat */
+.game.flash .item.has-alt {
+    background-image: var(--sprite-alt);
 }
 
-.p2,
-.p2-glow {
-    width: 200px;
-    height: 200px;
-    background-image: url(./game/images/p2.png);
-}
+/* Collectibles */
+.sprite-coal    { --w: 176; --h: 160; --sprite: url(./game/images/p0.png); --glow: url(./game/images/p0glow.png); }
+.sprite-stick   { --w: 416; --h: 416; --sprite: url(./game/images/p1.png); --glow: url(./game/images/p1glow.png); }
+.sprite-skull   { --w: 257; --h: 288; --sprite: url(./game/images/p2.png); --glow: url(./game/images/p2glow.png); }
+.sprite-bat     { --w: 554; --h: 224; --sprite: url(./game/images/p3.png); --glow: url(./game/images/p3glow.png); }
+.sprite-morning-star { --w: 512; --h: 512; --sprite: url(./game/images/p4.png); --glow: url(./game/images/p4glow.png); }
+.sprite-naughty-list { --w: 304; --h: 320; --sprite: url(./game/images/p5.png); --glow: url(./game/images/p5glow.png); }
 
-.p3,
-.p3-glow {
-    width: 200px;
-    height: 200px;
-    background-image: url(./game/images/p3.png);
-}
-
-.p4,
-.p4-glow {
-    width: 92px;
-    height: 92px;
-    background-image: url(./game/images/p4.png);
-}
-
-.p5,
-.p5-glow {
-    width: 80px;
-    height: 76px;
-    background-image: url(./game/images/p5.png);
-}
-
-.p0-glow {
-    background-image: url(./game/images/p0glow.png);
-}
-
-.p1-glow {
-    background-image: url(./game/images/p1glow.png);
-}
-
-.p2-glow {
-    background-image: url(./game/images/p2glow.png);
-}
-
-.p3-glow {
-    background-image: url(./game/images/p3glow.png);
-}
-
-.p4-glow {
-    background-image: url(./game/images/p4glow.png);
-}
-
-.p5-glow {
-    background-image: url(./game/images/p5glow.png);
-}
-
-.p0-glow,
-.p1-glow,
-.p2-glow,
-.p3-glow,
-.p4-glow,
-.p5-glow {
-    display: none;
-}
+/* Power-ups */
+.sprite-cross      { --w: 352; --h: 432; --sprite: url(./game/images/buff-double.png); }
+.sprite-cane-green { --w: 129; --h: 184; --sprite: url(./game/images/buff-fast.png); }
+.sprite-cane-red   { --w: 129; --h: 184; --sprite: url(./game/images/buff-slow.png); }
+.sprite-ornament   { --w: 208; --h: 256; --sprite: url(./game/images/buff-reverse.png); }
+.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); --sprite-alt: url(./game/images/buff-untouchable1.png); }
 
 /* ---------- Santa (background only) ---------- */
 
@@ -704,70 +709,32 @@ footer {
 
 /* ---------- Elves ---------- */
 
-/* Ground elves run in from the sides */
-.reindeer-r {
-    position: absolute;
+.item.elf {
+    --item-scale: var(--elf-scale);
+}
+
+/* Ground elves run in from the sides, feet on the ground */
+.item.elf-ground {
+    top: auto;
     bottom: 0;
-    left: 0;
-    width: 120px;
-    height: 184px;
-    transform: scale(0.6);
-    transform-origin: 0% 0%;
 }
 
-.reindeer-r.elf-run1,
-.reindeer-r.elf-run2 {
-    width: 104px;
+/* Mirrored when running the other way so the elf faces where it's going */
+.item.flip {
+    transform: scaleX(-1);
 }
-
-.reindeer-r0,
-.reindeer-r1 {
-    width: 100%;
-    height: 100%;
-    background-size: contain;
-    background-repeat: no-repeat;
-}
-
-.reindeer-r1 {
-    display: none;
-}
-
-.elf-run0 .reindeer-r0 { background-image: url(./game/images/deer-run0-0.png); }
-.elf-run0 .reindeer-r1 { background-image: url(./game/images/deer-run0-1.png); }
-.elf-run1 .reindeer-r0 { background-image: url(./game/images/deer-run1-0.png); }
-.elf-run1 .reindeer-r1 { background-image: url(./game/images/deer-run1-1.png); }
-.elf-run2 .reindeer-r0 { background-image: url(./game/images/deer-run2-0.png); }
-.elf-run2 .reindeer-r1 { background-image: url(./game/images/deer-run2-1.png); }
-.elf-run3 .reindeer-r0 { background-image: url(./game/images/deer-run3-0.png); }
-.elf-run3 .reindeer-r1 { background-image: url(./game/images/deer-run3-1.png); }
 
 /* Sky elves fall from above */
-.reindeer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 120px;
-    height: 184px;
-    transform: scale(0.6);
-    transform-origin: 0% 0%;
-}
+.sprite-elf-sky0 { --w: 239; --h: 367; --sprite: url(./game/images/deer0.png); }
+.sprite-elf-sky1 { --w: 239; --h: 367; --sprite: url(./game/images/deer1.png); }
+.sprite-elf-sky2 { --w: 271; --h: 367; --sprite: url(./game/images/deer2.png); }
+.sprite-elf-sky3 { --w: 271; --h: 367; --sprite: url(./game/images/deer3.png); }
 
-.reindeer.elf-sky2,
-.reindeer.elf-sky3 {
-    width: 136px;
-}
-
-.reindeer-frame {
-    width: 100%;
-    height: 100%;
-    background-size: contain;
-    background-repeat: no-repeat;
-}
-
-.elf-sky0 .reindeer-frame { background-image: url(./game/images/deer0.png); }
-.elf-sky1 .reindeer-frame { background-image: url(./game/images/deer1.png); }
-.elf-sky2 .reindeer-frame { background-image: url(./game/images/deer2.png); }
-.elf-sky3 .reindeer-frame { background-image: url(./game/images/deer3.png); }
+/* Ground elves: two-frame run cycle. 0 and 1 are drawn facing right, 2 and 3 facing left. */
+.sprite-elf-run0 { --w: 239; --h: 367; --sprite: url(./game/images/deer-run0-0.png); --sprite-alt: url(./game/images/deer-run0-1.png); }
+.sprite-elf-run1 { --w: 207; --h: 367; --sprite: url(./game/images/deer-run1-0.png); --sprite-alt: url(./game/images/deer-run1-1.png); }
+.sprite-elf-run2 { --w: 207; --h: 367; --sprite: url(./game/images/deer-run2-0.png); --sprite-alt: url(./game/images/deer-run2-1.png); }
+.sprite-elf-run3 { --w: 239; --h: 367; --sprite: url(./game/images/deer-run3-0.png); --sprite-alt: url(./game/images/deer-run3-1.png); }
 
 /* ---------- Mobile ---------- */
 
@@ -806,6 +773,11 @@ footer {
 
     .game-start {
         display: none;
+    }
+
+    .game-key,
+    .game .btn-key-hud {
+        display: none !important;
     }
 
     footer {
