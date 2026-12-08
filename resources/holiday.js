@@ -46,7 +46,7 @@ const areColliding = (iBB, gBB, fudge = 35) => {
 const getFibNum = (num) => {
     var x = 3;
     var y = 5;
-    while (num > x + y) {
+    while (num >= x + y) {
         const temp = y;
         y = x + y;
         x = temp;
@@ -61,7 +61,7 @@ const pointBuffDuration = 10000;
 const untouchableBuffDuration = 8000;
 const buffProbability = 0.2;
 const speedBuffProbability = 0.65;
-const doubleBuffProbability = 0.825; // remaining share drops the pentagram
+const doubleBuffProbability = 0.825; // remaining share drops the cowbell
 const skyElfCount = 4;
 const groundElfCount = 4;
 const fallSpeed = { min: 1.5, max: 15 };
@@ -96,7 +96,6 @@ var houseFrameCount = 4;
 var currentPointValue = 1;
 var currentWalkSpeed = walkSpeeds.reg;
 var currentWalkSound = walk;
-var isHundoStart = false;
 var flipFrame = 0;
 var animatingSleigh = true;
 var sleighSpeed = 2;
@@ -187,6 +186,7 @@ const closeInGameKey = () => {
 
 const startCore = (isRestart = false, isHundo = false) => {
     buttonPress.play();
+    resetScore(isHundo); // show the starting score right away
         setTimeout(() => {
             if(isRestart){ handleGameRestart(isHundo); }
             else { handleGameStart(isHundo); }
@@ -346,16 +346,19 @@ const handleAmber = () => {
     }, 5500);
 }
 
-const updateScore = (isReset = false, isSpecial = false, points = 1) => {
-    if (isReset) { updateInGameScores(isHundoStart ? getFibNum(playerInfo.hs) : 0); }
-    else {
-        updateInGameScores(currentPointValue * points * (isSpecial ? 5 : 1));
-        if (playerInfo.s == 311) { handleAmber(); }
-        if (elfDropProbability < maxElfDropProbability) {
-            const floorVal = Math.floor(playerInfo.s / elfDropProbabilityThreshold) - 1;
-            const probMod = floorVal / 10;
-            elfDropProbability = Math.min(Math.max(baseElfDropProbability, baseElfDropProbability + probMod), maxElfDropProbability);
-        }
+// Sets the score for a new game: 0, or the Fibonacci start ("Play From" / "Try From")
+const resetScore = (isHundo = false) => {
+    playerInfo.s = isHundo ? getFibNum(playerInfo.hs) : 0;
+    updateUIScores();
+};
+
+const updateScore = (isSpecial = false, points = 1) => {
+    updateInGameScores(currentPointValue * points * (isSpecial ? 5 : 1));
+    if (playerInfo.s == 311) { handleAmber(); }
+    if (elfDropProbability < maxElfDropProbability) {
+        const floorVal = Math.floor(playerInfo.s / elfDropProbabilityThreshold) - 1;
+        const probMod = floorVal / 10;
+        elfDropProbability = Math.min(Math.max(baseElfDropProbability, baseElfDropProbability + probMod), maxElfDropProbability);
     }
     updateUIScores();
 }
@@ -367,13 +370,11 @@ const collectiblePoints = { 'coal': 1, 'stick': 1, 'skull': 1, 'bat': 1, 'mornin
 const collectibleSprites = Object.keys(collectiblePoints);
 // Power-ups (cross, cowbell) and hazards (canes, ornament)
 const powerupSprites = { double: 'cross', untouchable: 'cowbell', fast: 'cane-green', slow: 'cane-red', reverse: 'ornament' };
-const twoFrameSprites = ['cowbell'];
 const glowingProbability = 0.25; // glowing collectibles are worth 5x
 
 const makeItem = (sprite, kind, extraClasses = []) => {
     const el = document.createElement('div');
     el.classList.add('item', `sprite-${sprite}`, ...extraClasses);
-    if (twoFrameSprites.includes(sprite)) { el.classList.add('has-alt'); }
     el.dataset.kind = kind;
     return el;
 };
@@ -459,6 +460,7 @@ const handleGameOver = () => {
     playerInfo.gro++;
     updateStorageScores();
     updateUIScores();
+    initHundoButtons(); // the high score may have changed this game
     const krampusLeft = krampusBody.getBoundingClientRect().left - boardLeft;
     clearBuffs();
     clearUntouchable();
@@ -470,7 +472,6 @@ const handleGameOver = () => {
     krampusCaught.style.left = `${krampusLeft + ((krampusWidth - krampusCaughtWidth) / 2)}px`;
     document.querySelector('#point-buff').style.opacity = 0;
     document.querySelector('#walk-buff').style.opacity = 0;
-    isHundoStart = false;
     gameReady = false;
     walkReady = false;
     currentPointValue = 1;
@@ -525,8 +526,6 @@ const runCountDown = () => {
             gameReady = true;
             board.classList.add('is-playing');
             document.querySelector('.game-countdown').style.display = 'none';
-            getScoresFromStorage();
-            updateScore(true);
             clearInterval(gameCountDown);
             // one shared beat flashes glowing items and steps two-frame sprites
             specialItemInterval = window.setInterval(() => { board.classList.toggle('flash'); }, 100);
@@ -540,7 +539,6 @@ const runCountDown = () => {
 };
 
 const initForHundoStart = () => {
-    isHundoStart = true;
     const floorVal = Math.floor(getFibNum(playerInfo.hs) / elfDropProbabilityThreshold) - 1;
     const probMod = floorVal / 10;
     elfDropProbability = Math.min(Math.max(baseElfDropProbability, baseElfDropProbability + probMod), maxElfDropProbability);
@@ -640,7 +638,7 @@ const tick = () => {
             const power = p.htmlItem.dataset.power;
             if (areColliding(p.htmlItem.getBoundingClientRect(), gBB, p.fudge)) {
                 if (p.htmlItem.dataset.kind == 'elf') {
-                    // the pentagram makes Krampus untouchable: elves pass right through him
+                    // the cowbell makes Krampus untouchable: elves pass right through him
                     if (untouchable) { return; }
                     handleGameOver();
                 }
@@ -707,7 +705,7 @@ const tick = () => {
                 }
                 else {
                     const sp = 'glowing' in p.htmlItem.dataset;
-                    updateScore(false, sp, parseInt(p.htmlItem.dataset.points));
+                    updateScore(sp, parseInt(p.htmlItem.dataset.points));
                     if (sp) {
                         collectSpecial.currentTime = 0;
                         collectSpecial.play();

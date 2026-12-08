@@ -576,7 +576,7 @@ footer {
     display: none;
 }
 
-/* Pentagram power-up: red glow while untouchable */
+/* Cowbell power-up: red glow while untouchable */
 .krampus.untouchable .krampus-body,
 .krampus.untouchable .krampus-legs {
     animation: untouchable-glow 0.5s ease-in-out infinite alternate;
@@ -658,7 +658,7 @@ footer {
     visibility: visible;
 }
 
-/* Two-frame sprites (pentagram power-up, running elves) swap images on the flash beat */
+/* Running elves swap between their two frames on the flash beat */
 .game.flash .item.has-alt {
     background-image: var(--sprite-alt);
 }
@@ -676,7 +676,7 @@ footer {
 .sprite-cane-green { --w: 129; --h: 184; --sprite: url(./game/images/buff-fast.png); }
 .sprite-cane-red   { --w: 129; --h: 184; --sprite: url(./game/images/buff-slow.png); }
 .sprite-ornament   { --w: 208; --h: 256; --sprite: url(./game/images/buff-reverse.png); }
-.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); --sprite-alt: url(./game/images/buff-untouchable1.png); }
+.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); }
 
 /* ---------- Santa (background only) ---------- */
 
