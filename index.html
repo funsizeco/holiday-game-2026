@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Krampus II: Hellbound</title>
-    <meta name="description" content="Help Krampus make his way through the forest by collecting branches, chains, and cowbells. The 2026 Funsize holiday game.">
+    <meta name="description" content="Help Krampus make his way through the forest. The 2026 Funsize holiday game.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="apple-touch-icon" sizes="180x180" href="resources/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="resources/favicon/favicon-32x32.png">
@@ -17,10 +17,10 @@
 </head>
 
 <body>
-    <div class="grandma-game">
-        <div class="grandma-game-bg">
-            <div class="g-bg-container">
-                <div class="bg g-bg-b"></div>
+    <div class="game">
+        <div class="game-bg">
+            <div class="bg-container">
+                <div class="bg bg-forest"></div>
                 <div class="sleigh">
                     <div class="santa0"></div>
                     <div class="santa1"></div>
@@ -38,6 +38,7 @@
                 </div>
             </div>
         </div>
+        <button id="btn-key-hud" class="btn-secondary btn-key-hud" title="Show the key and pause the game">Key</button>
         <div class="game-info">
             <h5>Score: <span id="score-ui">0</span></h5>
             <h5>High Score: <span id="high-ui">0</span></h5>
@@ -51,40 +52,102 @@
                 <div class="card-content">
                     <img src="resources/game/images/card-krampus.png" class="card-icon" alt="">
                     <h2 class="card-title"><img src="resources/game/images/title-krampus.png" alt="Krampus II: Hellbound"></h2>
-                    <p>Help Krampus make his way through<br>the forrest by collecting branches,<br>chains, and cowbells.</p>
+                    <p>Help Krampus make his way through the forest.</p>
+                    <p class="intro-controls">Use the <span class="emphasis">arrow keys</span> to move left and right &amp; the <span class="emphasis">space bar</span> to jump.<br>Watch out for Santa &amp; his elves who are trying to stop you!!</p>
                 </div>
                 <div class="button-row">
                     <button id="btn-play" class="btn-primary" title="Start the game from zero.">Play Game</button>
                     <button id="btn-play-hundo" class="btn-primary btn-hundo"
                         title="Start the game from the Fibonacci number nearest your high score without going over.">Play From <span id="btn-play-hundo-val"></span></button>
-                    <button id="btn-how-to" class="btn-secondary">How to Play</button>
+                    <button id="btn-key" class="btn-secondary">Key</button>
                 </div>
             </div>
-            <div class="game-how-to modal card">
-                <div class="card-content">
-                    <p class="how-to-text">Use the <span class="emphasis">arrow keys</span> to move left and right and the <span class="emphasis">space bar</span> to jump.</p>
-                    <p class="how-to-text">Watch out for goodie two-shoes Santa<br>and his pesky elves! They will try<br>anything to stop you!</p>
-                    <div class="toggle-items">
-                        <div class="toggle-item">
-                            <img src="resources/game/images/buff-double.png" class="toggle-img" alt=""> Bats <span>Double Points</span>
-                        </div>
-                        <div class="toggle-item">
-                            <img src="resources/game/images/buff-fast.png" class="toggle-img" alt=""> Cross <span>Walk Faster</span>
-                        </div>
-                        <div class="toggle-item">
-                            <img src="resources/game/images/buff-slow.png" class="toggle-img" alt=""> Bible <span>Walk Slower</span>
-                        </div>
-                        <div class="toggle-item">
-                            <img src="resources/game/images/buff-reverse.png" class="toggle-img" alt=""> Holy Cross <span>Flips Keys</span>
-                        </div>
-                        <div class="toggle-item">
-                            <img src="resources/game/images/buff-untouchable0.png" class="toggle-img" alt=""> Pentagram <span>Untouchable</span>
-                        </div>
-                    </div>
+            <!-- Key: opened from the intro card, or from the Key button during a game (.is-in-game) -->
+            <div class="game-key modal card" role="dialog" aria-labelledby="key-title">
+                <h2 class="card-title key-title" id="key-title"><img src="resources/game/images/title-key.png" alt="Key"></h2>
+                <div class="key-panels">
+                    <section class="key-panel key-rewards">
+                        <h3 class="key-panel-title">Rewards</h3>
+                        <ul class="key-list">
+                            <li class="key-entry">
+                                <img src="resources/game/images/p0.png" class="key-icon key-icon-coal" alt="">
+                                <span class="key-name">Coal</span>
+                                <span class="key-effect">+1 Point</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/p1.png" class="key-icon key-icon-stick" alt="">
+                                <span class="key-name">Stick</span>
+                                <span class="key-effect">+1 Point</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/p2.png" class="key-icon key-icon-skull" alt="">
+                                <span class="key-name">Skull</span>
+                                <span class="key-effect">+1 Point</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/p3.png" class="key-icon key-icon-bat" alt="">
+                                <span class="key-name">Bat</span>
+                                <span class="key-effect">+1 Point</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/p4.png" class="key-icon key-icon-morning-star" alt="">
+                                <span class="key-name">Morning Star</span>
+                                <span class="key-effect">+5 Points</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/p5.png" class="key-icon key-icon-naughty-list" alt="">
+                                <span class="key-name">Naughty List</span>
+                                <span class="key-effect">+10 Points</span>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="key-panel key-powerups">
+                        <h3 class="key-panel-title">Power Ups</h3>
+                        <ul class="key-list">
+                            <li class="key-entry">
+                                <img src="resources/game/images/buff-double.png" class="key-icon key-icon-cross" alt="">
+                                <span class="key-name">Cross</span>
+                                <span class="key-effect">Double Points</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/buff-untouchable0.png" class="key-icon key-icon-cowbell" alt="">
+                                <span class="key-name">Cowbell</span>
+                                <span class="key-effect">Untouchable</span>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="key-panel key-hazards">
+                        <h3 class="key-panel-title">Hazards</h3>
+                        <ul class="key-list">
+                            <li class="key-entry">
+                                <img src="resources/game/images/buff-slow.png" class="key-icon key-icon-cane" alt="">
+                                <span class="key-name">Red Cane</span>
+                                <span class="key-effect">Walk Slower</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/buff-fast.png" class="key-icon key-icon-cane" alt="">
+                                <span class="key-name">Green Cane</span>
+                                <span class="key-effect">Walk Faster</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/buff-reverse.png" class="key-icon key-icon-ornament" alt="">
+                                <span class="key-name">Ornament</span>
+                                <span class="key-effect">Reverse Walk</span>
+                            </li>
+                            <li class="key-entry">
+                                <img src="resources/game/images/deer1.png" class="key-icon key-icon-elf" alt="">
+                                <span class="key-name">All Elves</span>
+                                <span class="key-effect">Sudden Death</span>
+                            </li>
+                        </ul>
+                    </section>
                 </div>
-                <div class="button-row">
-                    <button id="btn-play-how-to" class="btn-primary" title="Start the game from zero.">Play Game</button>
-                    <button id="btn-next" class="btn-secondary">Next</button>
+                <div class="button-row key-buttons-menu">
+                    <button id="btn-play-key" class="btn-primary" title="Start the game from zero.">Play Game</button>
+                    <button id="btn-key-back" class="btn-secondary">Back</button>
+                </div>
+                <div class="button-row key-buttons-in-game">
+                    <button id="btn-key-close" class="btn-primary" title="Back to the game (Esc)">Close</button>
                 </div>
             </div>
             <div class="game-over modal card">
@@ -100,23 +163,23 @@
                 </div>
             </div>
         </div>
-        <div class="grandma-spacer"></div>
-        <div class="grandma-container">
-            <div class="grandma-legs">
-                <div class="grandmal0"></div>
-                <div class="grandmal1"></div>
-                <div class="grandmal2"></div>
+        <div class="ground-spacer"></div>
+        <div class="krampus">
+            <div class="krampus-legs">
+                <div class="legs0"></div>
+                <div class="legs1"></div>
+                <div class="legs2"></div>
             </div>
-            <div class="grandma">
-                <div class="grandmal"></div>
-                <div class="grandmar"></div>
-                <div class="grandmac"></div>
+            <div class="krampus-body">
+                <div class="body-left"></div>
+                <div class="body-right"></div>
+                <div class="body-center"></div>
             </div>
-            <div class="grandmas">
-                <div class="grandmas0"></div>
-                <div class="grandmas1"></div>
+            <div class="krampus-caught">
+                <div class="caught0"></div>
+                <div class="caught1"></div>
             </div>
-            <div class="grandma-bag"></div>
+            <div class="krampus-hitbox"></div>
         </div>
         <div class="amber dead">
             <div class="amber-0"></div>
@@ -125,7 +188,6 @@
     </div>
     <footer>
         <h5>Happy Holidays!</h5><a href="https://funsize.co" target="_blank"><img src="resources/game/holidayheart.gif" alt="">Funsize</a>
-        <a class="pp" href="https://funsize.co/privacy.html" target="_blank">Privacy Policy</a>
     </footer>
     <div class="mobile modal card">
         <img src="resources/game/images/card-krampus-sad.png" class="card-icon" alt="">
