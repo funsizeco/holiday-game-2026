@@ -16,25 +16,41 @@ walkfast.loop = true;
 const walkslow = new Audio(new URL('./game/sounds/walkslow.mp3', import.meta.url));
 walkslow.volume = 0.35;
 walkslow.loop = true;
-const caughtSound = new Audio(new URL('./game/sounds/end.mp3', import.meta.url));
+// Elves catch Krampus, then the game-over sting plays once that finishes
+const caughtSound = new Audio(new URL('./game/sounds/elves.mp3', import.meta.url));
 caughtSound.volume = 0.35;
-const doublepoints = new Audio(new URL('./game/sounds/doublepoints.mp3', import.meta.url));
-doublepoints.volume = 0.35;
-const speedup = new Audio(new URL('./game/sounds/speedup.mp3', import.meta.url));
-speedup.volume = 0.35;
-const speeddown = new Audio(new URL('./game/sounds/speeddown.mp3', import.meta.url));
-speeddown.volume = 0.5;
+const gameOverSound = new Audio(new URL('./game/sounds/gameover.mp3', import.meta.url));
+gameOverSound.volume = 0.35;
+// Power-ups and hazards
+const crossSound = new Audio(new URL('./game/sounds/cross.mp3', import.meta.url));
+crossSound.volume = 0.35;
+const cowbellSound = new Audio(new URL('./game/sounds/cowbell.mp3', import.meta.url));
+cowbellSound.volume = 0.35;
+const canesSound = new Audio(new URL('./game/sounds/canes.mp3', import.meta.url));
+canesSound.volume = 0.35;
+const ornamentSound = new Audio(new URL('./game/sounds/ornament.mp3', import.meta.url));
+ornamentSound.volume = 0.35;
 const jump = new Audio(new URL('./game/sounds/jump.mp3', import.meta.url));
-jump.volume = 0.45;
+jump.volume = 0.35;
 const amber = new Audio(new URL('./game/sounds/amber.mp3', import.meta.url));
 amber.volume = 0.75;
 const sleighBellsSound = new Audio(new URL('./game/sounds/sleighbells.mp3', import.meta.url));
 sleighBellsSound.volume = 0.2;
 const batSound = new Audio(new URL('./game/sounds/bat.mp3', import.meta.url));
-batSound.volume = 0.2; // the recording is louder than the other effects, so this evens it out
+batSound.volume = 0.35;
+const skullSound = new Audio(new URL('./game/sounds/skull.mp3', import.meta.url));
+skullSound.volume = 0.35;
+const naughtyListSound = new Audio(new URL('./game/sounds/naughtylist.mp3', import.meta.url));
+naughtyListSound.volume = 0.35;
 
 // Rewards with their own catch sound (everything else uses collect / collectSpecial)
-const collectSounds = { 'bat': batSound };
+const collectSounds = { 'bat': batSound, 'skull': skullSound, 'naughty-list': naughtyListSound };
+
+// Restart a sound from the top (so quick repeat catches still play)
+const playSound = (sound) => {
+    sound.currentTime = 0;
+    sound.play();
+};
 
 const random = (min, max, makeInt = true) => {
     const val = Math.random() * (max - min) + min;
@@ -191,6 +207,8 @@ const closeInGameKey = () => {
 
 const startCore = (isRestart = false, isHundo = false) => {
     buttonPress.play();
+    caughtSound.onended = null; // don't start the game-over sting once a new game is starting
+    gameOverSound.pause();
     resetScore(isHundo); // show the starting score right away
         setTimeout(() => {
             if(isRestart){ handleGameRestart(isHundo); }
@@ -492,7 +510,11 @@ const handleGameOver = () => {
     const krampusLeft = krampusBody.getBoundingClientRect().left - boardLeft;
     clearBuffs();
     clearUntouchable();
-    caughtSound.play();
+    playSound(caughtSound);
+    caughtSound.onended = () => {
+        // only if the player is still on the game-over card
+        if (document.querySelector('.game-over').style.display == 'flex') { playSound(gameOverSound); }
+    };
     krampusCaught.style.opacity = 1;
     krampusBody.style.opacity = 0;
     krampusLegs.style.opacity = 0;
@@ -526,6 +548,7 @@ const handleGameStart = (isHundo = false) => {
 };
 
 const handleGameRestart = (isHundo = false) => {
+    gameOverSound.pause();
     krampusCaught.style.opacity = 0;
     krampusBody.style.opacity = 1;
     krampusLegs.style.opacity = 1;
@@ -671,8 +694,7 @@ const tick = () => {
                     handleGameOver();
                 }
                 else if (power == 'untouchable') {
-                    collectSpecial.currentTime = 0;
-                    collectSpecial.play();
+                    playSound(cowbellSound);
                     untouchable = true;
                     currentUntouchableBuffDuration = 0;
                     document.querySelector('.krampus').classList.add('untouchable');
@@ -680,7 +702,7 @@ const tick = () => {
                     showPopup(p.htmlItem, 'Untouchable!', true);
                 }
                 else if (power == 'double') {
-                    doublepoints.play();
+                    playSound(crossSound);
                     currentPointValue = 2;
                     currentPointBuffDuration = 0;
                     document.querySelector('#point-buff').style.opacity = 1;
@@ -691,7 +713,7 @@ const tick = () => {
                     walkBuffActive = true;
                     currentWalkBuffDuration = 0;
                     currentWalkSpeed = walkSpeeds.fast;
-                    speedup.play();
+                    playSound(canesSound);
                     currentWalkSound = walkfast;
                     walk.pause();
                     walkslow.pause();
@@ -707,7 +729,7 @@ const tick = () => {
                     walkBuffActive = true;
                     currentWalkBuffDuration = 0;
                     currentWalkSpeed = walkSpeeds.slow;
-                    speeddown.play();
+                    playSound(canesSound);
                     walk.pause();
                     walkfast.pause();
                     currentWalkSound = walkslow;
@@ -723,7 +745,7 @@ const tick = () => {
                     walkBuffActive = true;
                     currentWalkBuffDuration = 0;
                     currentWalkSpeed = walkSpeeds.reg;
-                    speeddown.play();
+                    playSound(ornamentSound);
                     walkfast.pause();
                     walkslow.pause();
                     if (currentWalkSound != walk) {
@@ -742,8 +764,7 @@ const tick = () => {
                     // red and bigger when glowing (5x) or Double Points made it worth more
                     showPopup(p.htmlItem, `+${gained}`, sp || currentPointValue > 1);
                     const sound = collectSounds[p.htmlItem.dataset.sprite] || (sp ? collectSpecial : collect);
-                    sound.currentTime = 0;
-                    sound.play();
+                    playSound(sound);
                 }
                 removeItem(p);
             }
