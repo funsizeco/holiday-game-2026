@@ -30,6 +30,11 @@ const amber = new Audio(new URL('./game/sounds/amber.mp3', import.meta.url));
 amber.volume = 0.75;
 const sleighBellsSound = new Audio(new URL('./game/sounds/sleighbells.mp3', import.meta.url));
 sleighBellsSound.volume = 0.2;
+const batSound = new Audio(new URL('./game/sounds/bat.mp3', import.meta.url));
+batSound.volume = 0.2; // the recording is louder than the other effects, so this evens it out
+
+// Rewards with their own catch sound (everything else uses collect / collectSpecial)
+const collectSounds = { 'bat': batSound };
 
 const random = (min, max, makeInt = true) => {
     const val = Math.random() * (max - min) + min;
@@ -385,6 +390,7 @@ const makeItem = (sprite, kind, extraClasses = []) => {
     const el = document.createElement('div');
     el.classList.add('item', `sprite-${sprite}`, ...extraClasses);
     el.dataset.kind = kind;
+    el.dataset.sprite = sprite;
     return el;
 };
 
@@ -735,14 +741,9 @@ const tick = () => {
                     const gained = updateScore(sp, parseInt(p.htmlItem.dataset.points));
                     // red and bigger when glowing (5x) or Double Points made it worth more
                     showPopup(p.htmlItem, `+${gained}`, sp || currentPointValue > 1);
-                    if (sp) {
-                        collectSpecial.currentTime = 0;
-                        collectSpecial.play();
-                    }
-                    else {
-                        collect.currentTime = 0;
-                        collect.play();
-                    }
+                    const sound = collectSounds[p.htmlItem.dataset.sprite] || (sp ? collectSpecial : collect);
+                    sound.currentTime = 0;
+                    sound.play();
                 }
                 removeItem(p);
             }
