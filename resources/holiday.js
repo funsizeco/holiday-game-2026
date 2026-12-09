@@ -428,7 +428,7 @@ const handleShouldDropItem = () => {
 
 const handleShouldDropSkyElf = () => {
     if (Math.random() < elfDropProbability) {
-        dropItem(makeItem(`elf-sky${random(0, skyElfCount)}`, 'elf', ['elf']));
+        dropItem(makeItem(`elf-sky${random(0, skyElfCount)}`, 'elf', ['elf', 'has-alt']));
     }
 };
 
