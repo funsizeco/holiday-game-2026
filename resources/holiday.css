@@ -10,6 +10,14 @@
     font-weight: 500;
 }
 
+/* Numbers always use Pixelify Sans: Sourcery Code's 2 and 5 are hard to read.
+   unicode-range limits this face to the digits 0-9, so letters keep their own font. */
+@font-face {
+    font-family: 'K2 Digits';
+    src: url(./font/PixelifySans-Medium.ttf);
+    unicode-range: U+0030-0039;
+}
+
 @font-face {
     font-family: 'Sourcery Code';
     src: url(./font/SourceryCode-Medium.ttf) format('truetype');
@@ -24,7 +32,7 @@
     --k2-white: #FFFFFF;
     --k2-panel: #1D1E20; /* Key card panels */
     /* Sourcery Code is the card font from Figma; Pixelify Sans is the fallback. */
-    --k2-font: 'Sourcery Code', 'Pixelify Sans', sans-serif;
+    --k2-font: 'K2 Digits', 'Sourcery Code', 'Pixelify Sans', sans-serif;
 }
 
 a {
@@ -658,9 +666,16 @@ footer {
     visibility: visible;
 }
 
-/* Running elves swap between their two frames on the flash beat */
+/* Two-frame elves (running and falling) swap frames on the flash beat.
+   Both frames stay on the element as stacked backgrounds and only their sizes
+   swap, so the second frame is always loaded and never blinks out on the swap. */
+.item.has-alt {
+    background-image: var(--sprite-alt), var(--sprite);
+    background-size: 0 0, 100% 100%;
+}
+
 .game.flash .item.has-alt {
-    background-image: var(--sprite-alt);
+    background-size: 100% 100%, 0 0;
 }
 
 /* Collectibles */
@@ -676,7 +691,7 @@ footer {
 .sprite-cane-green { --w: 129; --h: 184; --sprite: url(./game/images/buff-fast.png); }
 .sprite-cane-red   { --w: 129; --h: 184; --sprite: url(./game/images/buff-slow.png); }
 .sprite-ornament   { --w: 208; --h: 256; --sprite: url(./game/images/buff-reverse.png); }
-.sprite-cowbell    { --w: 288; --h: 400; --sprite: url(./game/images/buff-untouchable0.png); --glow: url(./game/images/buff-untouchable1.png); }
+.sprite-cowbell    { --w: 288; --h: 384; --sprite: url(./game/images/buff-untouchable0.png); --glow: url(./game/images/buff-untouchable1.png); }
 
 /* ---------- Santa (background only) ---------- */
 
@@ -751,11 +766,11 @@ footer {
     transform: scaleX(-1);
 }
 
-/* Sky elves fall from above */
-.sprite-elf-sky0 { --w: 239; --h: 367; --sprite: url(./game/images/deer0.png); }
-.sprite-elf-sky1 { --w: 239; --h: 367; --sprite: url(./game/images/deer1.png); }
-.sprite-elf-sky2 { --w: 271; --h: 367; --sprite: url(./game/images/deer2.png); }
-.sprite-elf-sky3 { --w: 271; --h: 367; --sprite: url(./game/images/deer3.png); }
+/* Sky elves fall from above, kicking their feet (two-frame cycle) */
+.sprite-elf-sky0 { --w: 239; --h: 367; --sprite: url(./game/images/deer0.png); --sprite-alt: url(./game/images/deer0-1.png); }
+.sprite-elf-sky1 { --w: 239; --h: 367; --sprite: url(./game/images/deer1.png); --sprite-alt: url(./game/images/deer1-1.png); }
+.sprite-elf-sky2 { --w: 271; --h: 367; --sprite: url(./game/images/deer2.png); --sprite-alt: url(./game/images/deer2-1.png); }
+.sprite-elf-sky3 { --w: 271; --h: 367; --sprite: url(./game/images/deer3.png); --sprite-alt: url(./game/images/deer3-1.png); }
 
 /* Ground elves: two-frame run cycle. 0 and 1 are drawn facing right, 2 and 3 facing left. */
 .sprite-elf-run0 { --w: 239; --h: 367; --sprite: url(./game/images/deer-run0-0.png); --sprite-alt: url(./game/images/deer-run0-1.png); }
